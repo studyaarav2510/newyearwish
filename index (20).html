@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027 from Aarav Shah</title>
+<meta name="claude:search" content="A two-page New Year 2027 greeting from Aarav Shah with fireworks, a long wish letter and floating sky lanterns. Bright night-sky festive card with gold lettering.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bagel+Fat+One&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#0d0430}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 110%,#ff5e8a,#7a1f93 30%,#24095c 60%,#0d0430);color:#fff;font:400 1.05rem/1.7 Rubik,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:700px;margin:auto;padding:34px 16px}
+.script{font:400 clamp(2rem,9vw,3.4rem)/1.3 "Great Vibes",cursive;color:#ffe29a;margin:8px 0;overflow-wrap:anywhere}
+h1{font:400 clamp(6rem,34vw,15rem)/1 "Bagel Fat One",Impact,sans-serif;margin:0;background:linear-gradient(100deg,#ffd23f,#fff6c9,#ff3d8b,#22d3c5,#ffd23f);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px #ff3d8b);animation:shine 5s linear infinite}
+h2{font:400 clamp(1.8rem,8vw,3rem)/1.2 "Bagel Fat One",Impact,sans-serif;margin:0}
+@keyframes shine{to{background-position:300%}}
+button{font:600 1.1rem Rubik,system-ui,sans-serif;border:0;border-radius:40px;padding:15px 28px;margin:8px;background:linear-gradient(90deg,#ffd23f,#ff8c42);color:#1b0a4a;cursor:pointer;box-shadow:0 0 24px #ffb13f88}
+button:active{transform:scale(.94)}
+:focus-visible{outline:3px solid #22d3c5;outline-offset:3px}
+article{background:#fff8e7;color:#2b1055;border-radius:22px;padding:26px 20px;margin:22px 0;border:4px double #d89b00;box-shadow:0 0 40px #ffd23f66;text-align:left}
+article .script{color:#a3146b;text-align:right}
+ul{list-style:none;padding:0}
+li{background:#ffffff1c;border-radius:16px;padding:12px;margin:10px 0}
+[hidden]{display:none!important}
+#gift{font-size:clamp(5rem,26vw,8rem);line-height:1;background:none;box-shadow:none;padding:0;margin:22px 0 0;filter:drop-shadow(0 0 28px #ffd23f);animation:wig 1.8s ease-in-out infinite}
+#surprise{font-size:1.3rem;font-weight:600;color:#ffe29a;min-height:3.5em}
+@keyframes wig{0%,60%,100%{transform:none}70%{transform:rotate(-12deg) scale(1.08)}80%{transform:rotate(12deg) scale(1.08)}90%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){#gift{animation:none}}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<section id="home">
+<p class="script" id="who">Dear friend,</p>
+<h2>Happy New Year</h2>
+<h1>2027</h1>
+<p class="script">with love from Aarav Shah</p>
+<button id="gift" aria-label="Open your surprise gift">🎁</button>
+<p id="surprise" aria-live="polite">Tap the gift. There’s something inside for you.</p>
+<button data-go="wishes">💌 Open Aarav’s letter</button>
+<button id="party">🎇 Go crazy</button>
+</section>
+<section id="wishes" hidden>
+<h2>A letter for you</h2>
+<article>
+<p><b>Hey you!</b></p>
+<p>Another year has packed its bags. It gave us good days, weird days, and a few days we would happily return for a refund. But we made it, and I’m really glad you’re part of my story.</p>
+<p>In 2027, I wish you mornings that feel light, work that makes you proud, and friends who save you the last slice. May your dreams stop waiting for “someday” and start showing up this year.</p>
+<p>If things get hard, I hope you remember how much you’ve already got through. And if things go brilliantly, enjoy every bit of it. 🥳</p>
+<p>Thank you for being you. Stay happy, stay healthy, stay a little bit crazy.</p>
+<p class="script">With all my heart,<br>Aarav Shah</p>
+</article>
+<h2>My wishes for your 2027</h2>
+<ul>
+<li>💰 More money, less stress</li>
+<li>🌱 Strong health and sound sleep</li>
+<li>✈️ One trip that actually leaves the group chat</li>
+<li>🏆 A big win you can’t stop smiling about</li>
+<li>💛 People who make you feel at home</li>
+</ul>
+<button id="lamp">🏮 Release a wish lantern</button>
+<button data-go="home">Back to the party</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
+let P=[],L=[],W,H;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+size();addEventListener('resize',size);
+const colors=['#ffd23f','#ff3d8b','#22d3c5','#ff8c42','#a5ff5c','#fff'];
+const pick=()=>colors[Math.random()*colors.length|0];
+function boom(px=Math.random()*W,py=Math.random()*H*.6){
+  const a1=pick(),a2=pick();
+  for(let i=0;i<90;i++){const a=Math.random()*6.283,s=Math.random()*7+1;
+    P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:i%2?a1:a2})}
+}
+(function draw(){
+  x.clearRect(0,0,W,H);
+  P=P.filter(p=>p.l>0);L=L.filter(l=>l.y>-60);
+  for(const p of P){
+    x.globalAlpha=Math.max(p.l,0);x.strokeStyle=p.c;x.lineWidth=3;
+    x.beginPath();x.moveTo(p.x,p.y);p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.07;
+    x.lineTo(p.x,p.y);x.stroke();p.l-=.013;
+  }
+  x.globalAlpha=1;x.font='42px serif';
+  for(const l of L){l.y-=l.v;x.fillText('🏮',l.x+Math.sin(l.y/40)*18,l.y)}
+  requestAnimationFrame(draw);
+})();
+const burst=n=>{for(let i=0;i<n;i++)setTimeout(boom,i*160)};
+addEventListener('pointerdown',e=>{if(!e.target.closest('button,article'))boom(e.clientX,e.clientY)});
+$('party').onclick=()=>burst(35);
+const gifts=['✨ Your 2027 gift: luck that shows up right on time','💰 Your 2027 gift: a wallet that stays happily full','🏆 Your 2027 gift: a big win you truly deserve','💛 Your 2027 gift: people who never let you feel alone','😂 Your 2027 gift: laughs so hard your stomach hurts','🌱 Your 2027 gift: good health and a peaceful mind'];
+let g=0;
+$('gift').onclick=()=>{$('surprise').textContent=gifts[g++%gifts.length];burst(8)};
+$('lamp').onclick=()=>{for(let i=0;i<6;i++)L.push({x:Math.random()*(W-50),y:H+Math.random()*120,v:1+Math.random()*1.5})};
+function show(){
+  const h=location.hash.slice(1),w=h==='wishes';
+  $('wishes').hidden=!w;$('home').hidden=w;
+  if(h.startsWith('for-'))$('who').textContent='Dear '+h.slice(4).replace(/-/g,' ')+',';
+  scrollTo(0,0);
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;show();burst(5)});
+addEventListener('hashchange',show);show();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){burst(7);setInterval(()=>{if(!document.hidden)boom()},1100)}
+</script>
+</body>
+</html>
